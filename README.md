@@ -3,6 +3,9 @@
 *A voice-first, mobile-friendly web prototype for daily-wage construction workers in India.*  
 **Pilot languages:** Hindi and mixed Hindi-English (Hinglish) only. No other language is claimed until tested.
 
+- **Demo video (2:25):** download from the [latest release](https://github.com/deepakganesh78/dihadi-line/releases/latest). It is a real recording of the app running through the 3-minute demo script.
+- **Pitch deck (PDF):** [docs/pitch-deck.pdf](docs/pitch-deck.pdf), covering the problem, the users, what it depends on and the launch plan.
+
 ---
 
 ## Why Dihadi Line Exists
@@ -91,3 +94,12 @@ Click the **Demo** button in the top-right header to open the built-in **Mock Vo
 - **Retaliation & refusal risk:** Employer confirmation is optional and never recorded without explicit agreement.
 - **No overclaiming:** A dated summary does not guarantee payment or acceptance as welfare-board proof; rules vary by state.
 - **Simulated channels:** Employer IVR calls, reminders, and union/helpline shares are simulations in this prototype; a live pilot requires real IVR/SMS integration and a local union or NGO partner.
+
+---
+
+## Demo Video Credits
+
+- Footage: the real app, recorded in headless Chromium while it runs the demo script.
+- Voices: Microsoft Edge neural text-to-speech (n-IN-PrabhatNeural narrator, hi-IN-SwaraNeural app voice).
+- Music: "COTTAGECORE" by lindseysewell, [Freesound #512929](https://freesound.org/s/512929/), CC0 1.0.
+- Interface sounds: Pixabay sound effects, Pixabay Content License.
