@@ -1,0 +1,294 @@
+@import "tailwindcss";
+@import "@fontsource/mukta/400.css";
+@import "@fontsource/mukta/500.css";
+@import "@fontsource/mukta/600.css";
+@import "@fontsource/mukta/700.css";
+
+/*
+  Dihadi Line design tokens: slate neutrals + one terracotta accent.
+  Status colours (ok / claim / danger) are semantic, never decorative.
+  Solid fills keep the same value in both themes so on-solid text always passes AA.
+
+  Radius rule (applied everywhere):
+    controls (buttons, inputs)      rounded-xl  (12px)
+    cards and panels                rounded-2xl (16px)
+    sheets and dialogs              rounded-3xl (24px)
+    status badges                   rounded-full
+*/
+:root {
+  color-scheme: light dark;
+
+  --c-canvas: #eef1f4;
+  --c-surface: #fbfcfd;
+  --c-sunken: #f3f5f8;
+  --c-muted: #e6eaef;
+  --c-line: #dde2e8;
+  --c-line-strong: #c3cbd5;
+  --c-ink: #151a21;
+  --c-ink-2: #3d4753;
+  --c-ink-3: #5b6673;
+
+  --c-accent: #c84b11;
+  --c-accent-strong: #a63b0b;
+  --c-accent-text: #ad3f0d;
+  --c-accent-soft: #fbede5;
+  --c-accent-line: #efb896;
+
+  --c-ok: #157347;
+  --c-ok-strong: #105c39;
+  --c-ok-text: #0f6b41;
+  --c-ok-soft: #e3f2ea;
+  --c-ok-line: #9dd1b3;
+
+  --c-claim: #b45309;
+  --c-claim-strong: #924207;
+  --c-claim-text: #8a4204;
+  --c-claim-soft: #fcf1da;
+  --c-claim-line: #e8be73;
+
+  --c-danger: #b42318;
+  --c-danger-strong: #911c13;
+  --c-danger-text: #a8261a;
+  --c-danger-soft: #fdecea;
+  --c-danger-line: #f2a9a1;
+
+  --c-on-solid: #fbfcfd;
+  --c-inverse: #151a21;
+  --c-on-inverse: #f3f5f7;
+  --c-device: #12171d;
+
+  --c-scrim: rgb(13 17 22 / 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-canvas: #0e1217;
+    --c-surface: #161b22;
+    --c-sunken: #1d232b;
+    --c-muted: #252c35;
+    --c-line: #2a323c;
+    --c-line-strong: #3a4450;
+    --c-ink: #e8ecf0;
+    --c-ink-2: #b6bfc9;
+    --c-ink-3: #8d98a5;
+
+    --c-accent-text: #f08a56;
+    --c-accent-soft: #2a1810;
+    --c-accent-line: #6a3216;
+
+    --c-ok-text: #5ccb92;
+    --c-ok-soft: #10251a;
+    --c-ok-line: #24563b;
+
+    --c-claim-text: #f0b45a;
+    --c-claim-soft: #2a1e0a;
+    --c-claim-line: #6b4a14;
+
+    --c-danger-text: #f2877d;
+    --c-danger-soft: #2c1414;
+    --c-danger-line: #6e2620;
+
+    --c-inverse: #e8ecf0;
+    --c-on-inverse: #11161c;
+    --c-device: #0a0d11;
+
+    --c-scrim: rgb(0 0 0 / 0.65);
+  }
+}
+
+@theme inline {
+  --font-sans: "Mukta", ui-sans-serif, system-ui, "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-sunken: var(--c-sunken);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+
+  --color-accent: var(--c-accent);
+  --color-accent-strong: var(--c-accent-strong);
+  --color-accent-text: var(--c-accent-text);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-line: var(--c-accent-line);
+
+  --color-ok: var(--c-ok);
+  --color-ok-strong: var(--c-ok-strong);
+  --color-ok-text: var(--c-ok-text);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-ok-line: var(--c-ok-line);
+
+  --color-claim: var(--c-claim);
+  --color-claim-strong: var(--c-claim-strong);
+  --color-claim-text: var(--c-claim-text);
+  --color-claim-soft: var(--c-claim-soft);
+  --color-claim-line: var(--c-claim-line);
+
+  --color-danger: var(--c-danger);
+  --color-danger-strong: var(--c-danger-strong);
+  --color-danger-text: var(--c-danger-text);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-danger-line: var(--c-danger-line);
+
+  --color-on-solid: var(--c-on-solid);
+  --color-inverse: var(--c-inverse);
+  --color-on-inverse: var(--c-on-inverse);
+  --color-device: var(--c-device);
+  --color-scrim: var(--c-scrim);
+
+  /* Shadows tinted to the slate canvas, never pure black */
+  --shadow-xs: 0 1px 2px 0 rgb(21 26 33 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(21 26 33 / 0.07), 0 1px 2px -1px rgb(21 26 33 / 0.06);
+  --shadow-md: 0 6px 14px -4px rgb(21 26 33 / 0.1), 0 2px 4px -2px rgb(21 26 33 / 0.06);
+  --shadow-lg: 0 14px 28px -8px rgb(21 26 33 / 0.14);
+  --shadow-xl: 0 20px 40px -12px rgb(21 26 33 / 0.2);
+  --shadow-2xl: 0 28px 56px -16px rgb(21 26 33 / 0.3);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--c-canvas);
+    color: var(--c-ink);
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--c-accent-text);
+    outline-offset: 2px;
+  }
+}
+
+/* Motion: every animation is gated behind no-preference so reduced-motion users get a static UI */
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled):active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  button {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes mic-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(200 75 17 / 0.45);
+    }
+    70% {
+      box-shadow: 0 0 0 20px rgb(200 75 17 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(200 75 17 / 0);
+    }
+  }
+
+  .animate-mic-pulse {
+    animation: mic-pulse 1.6s infinite ease-out;
+  }
+
+  @keyframes wave-bar {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  .animate-wave-1 {
+    animation: wave-bar 0.7s ease-in-out infinite;
+  }
+  .animate-wave-2 {
+    animation: wave-bar 0.7s ease-in-out 0.15s infinite;
+  }
+  .animate-wave-3 {
+    animation: wave-bar 0.7s ease-in-out 0.3s infinite;
+  }
+  .animate-wave-4 {
+    animation: wave-bar 0.7s ease-in-out 0.45s infinite;
+  }
+
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-sheet-in {
+    animation: sheet-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 200ms ease-out both;
+  }
+
+  .animate-rise-in {
+    animation: rise-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* Clean print layout for Dated Summary */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    box-shadow: none !important;
+    border: 1px solid #151a21 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
