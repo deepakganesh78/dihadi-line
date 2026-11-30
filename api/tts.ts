@@ -27,6 +27,25 @@ async function synthesize(text: string, voice: string, rate: string): Promise<Bu
     cache.set(key, hit);
     return hit;
   }
+  // The upstream voice service intermittently drops connections from datacenter IPs; retry on a fresh socket.
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const buf = await synthesizeOnce(text, voice, rate);
+      if (buf.length > 0) {
+        remember(key, buf);
+        return buf;
+      }
+      lastError = new Error('empty synthesis output');
+    } catch (err) {
+      lastError = err;
+    }
+    await new Promise((r) => setTimeout(r, 250 * (attempt + 1)));
+  }
+  throw lastError;
+}
+
+async function synthesizeOnce(text: string, voice: string, rate: string): Promise<Buffer> {
   const tts = new MsEdgeTTS();
   try {
     await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
@@ -35,9 +54,7 @@ async function synthesize(text: string, voice: string, rate: string): Promise<Bu
     for await (const chunk of audioStream) {
       chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
     }
-    const buf = Buffer.concat(chunks);
-    if (buf.length > 0) remember(key, buf);
-    return buf;
+    return Buffer.concat(chunks);
   } finally {
     try {
       tts.close();
@@ -97,16 +114,12 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
 
   try {
     const mp3 = await synthesize(text, voice, rate);
-    if (mp3.length === 0) {
-      res.statusCode = 502;
-      res.end('Empty synthesis output');
-      return;
-    }
     res.statusCode = 200;
     res.setHeader('Content-Type', 'audio/mpeg');
     res.setHeader('Cache-Control', 'no-store');
     res.end(mp3);
-  } catch {
+  } catch (err) {
+    console.error('tts failed after retries:', err instanceof Error ? err.message : String(err));
     res.statusCode = 502;
     res.end('TTS unavailable');
   }

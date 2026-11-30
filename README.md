@@ -3,6 +3,7 @@
 *A voice-first, mobile-friendly web prototype for daily-wage construction workers in India.*  
 **Pilot languages:** Hindi and mixed Hindi-English (Hinglish) only. No other language is claimed until tested.
 
+- **Live app:** [dihadi-line.vercel.app](https://dihadi-line.vercel.app), hosted free on Vercel. Open it on a phone in Chrome for the microphone; the Demo button works without one.
 - **Demo video (2:25):** download from the [latest release](https://github.com/deepakganesh78/dihadi-line/releases/latest). It is a real recording of the app running through the 3-minute demo script.
 - **Pitch deck (PDF):** [docs/pitch-deck.pdf](docs/pitch-deck.pdf), covering the problem, the users, what it depends on and the launch plan.
 
