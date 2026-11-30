@@ -1,0 +1,10 @@
+# Only the app source is uploaded; Vercel installs dependencies and builds remotely.
+media-work/
+node_modules/
+dist/
+docs/
+.env
+.env.*
+*.tsbuildinfo
+*.log
+dihadi-line-problem-solution.md
